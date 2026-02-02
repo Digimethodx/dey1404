@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>گزارش ماهانه مرکز تماس زودکس — دی ۱۴۰۴</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --border: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+
+      --accent: rgba(99,102,241,.85);
+      --accentSoft: rgba(99,102,241,.22);
+      --accentGreen: rgba(34,197,94,.55);
+      --accentAmber: rgba(245,158,11,.55);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(99,102,241,.35), transparent 60%),
+        radial-gradient(1000px 500px at 10% 0%, rgba(34,197,94,.18), transparent 55%),
+        radial-gradient(900px 500px at 40% 110%, rgba(245,158,11,.20), transparent 60%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px 16px 80px; }
+
+    .header {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      padding: 18px 18px 14px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+    }
+
+    .title { width: 100%; text-align: center; }
+    .title h1 { margin: 0; font-size: 22px; letter-spacing: -.2px; position: relative; }
+    .title h1::after{
+      content:"";
+      display:block;
+      width: 92px;
+      height: 3px;
+      margin: 10px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(99,102,241,.95), rgba(99,102,241,.05));
+      opacity: .95;
+    }
+    .title .meta { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .chip {
+      font-size: 12px; color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      padding: 6px 10px; border-radius: 999px;
+    }
+
+    .section { margin-top: 18px; }
+    .card {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accentSoft), transparent);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 920px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .kpi { padding: 14px 14px 12px; text-align: center; }
+    .kpi-title { color: rgba(255,255,255,.78); font-size: 13px; }
+    .kpi-title::after{
+      content:"";
+      display:block;
+      width: 46px;
+      height: 2px;
+      margin: 8px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accentGreen), rgba(34,197,94,.05));
+      opacity: .85;
+    }
+    .kpi-value { font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .kpi-sub { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.6; }
+
+    .delta {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+    }
+
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      padding: 14px 16px 0;
+    }
+    .section-head h2 { margin: 0; font-size: 16px; position: relative; padding-right: 10px; }
+    .section-head h2::before{
+      content:"";
+      position:absolute;
+      right:0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: .85;
+    }
+    .section-head .sub { color: var(--muted); font-size: 12px; }
+
+    .table-wrap { overflow-x: auto; padding: 12px 14px 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+    th, td {
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 10px 10px;
+      text-align: right;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    tr:hover td { background: rgba(255,255,255,.04); }
+    .muted { color: var(--muted); }
+
+    .note {
+      padding: 0 16px 14px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .pill {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 12px 12px;
+      min-height: 76px;
+      text-align: center;
+    }
+    .pill.soft { background: rgba(255,255,255,.035); }
+    .pill-title { color: var(--muted); font-size: 12px; }
+    .pill-value { margin-top: 8px; font-weight: 700; font-size: 18px; }
+    .pill-text { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+    .mt { margin-top: 12px; }
+
+    .chart-wrap { padding: 12px 14px 16px; }
+    canvas { width: 100% !important; height: 320px !important; }
+
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 14px 10px;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .card, .header { box-shadow: none; background: #fff; }
+      .muted, .kpi-title, .kpi-sub, .section-head .sub, th, .note, .pill-title { color: #555 !important; }
+      .card::before { background: #ddd; }
+      .section-head h2::before { background: #333; opacity: 1; }
+      .title h1::after { background: #333; }
+      a { color: #111; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">
+        <h1>گزارش ماهانه مرکز تماس زودکس — دی ۱۴۰۴</h1>
+        <div class="meta">
+          بازه گزارش: ۱ تا ۳۰ دی • تفکیک شیفتی: 08–16 و 16–24<br>
+          ورودی مرکز تماس: خدمات مشتریان + مجموعه‌ها • تیکت‌ها • رضایت مشتری (Customer Care)
+        </div>
+        <div class="chips">
+          <div class="chip">SLA تماس = Answered با Wait ≤ 20s</div>
+          <div class="chip">Lost = Abandoned + Missed</div>
+          <div class="chip">SLA تیکت = پاسخ زیر ۸ دقیقه</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="grid-3 section">
+      <div class="kpi card">
+        <div class="kpi-title">کل تماس‌های ورودی (خدمات مشتریان)</div>
+        <div class="kpi-value">21,773</div>
+        <div class="kpi-sub">Answer Rate 95.49٪ • SLA≤20s 87.91٪ • ASA 13.2s</div>
+      </div>
+
+      <div class="kpi card">
+        <div class="kpi-title">کل تیکت‌ها</div>
+        <div class="kpi-value">9,038</div>
+        <div class="kpi-sub">Inside SLA 87.2٪ • زیر ۲ دقیقه 52.5٪</div>
+      </div>
+
+      <div class="kpi card">
+        <div class="kpi-title">رضایت مشتری (Customer Care) — لایو</div>
+        <div class="kpi-value">13,406</div>
+        <div class="kpi-sub">تماس لایو دلجویی بابت تأخیر سفارش — جایگزین پروژه تماس</div>
+      </div>
+    </section>
+
+    <!-- Comparison with Azar -->
+    <section class="card section">
+      <div class="section-head">
+        <h2>مقایسه با آذر ۱۴۰۴ (Baseline)</h2>
+        <div class="sub">تغییر حجم ورودی و پایداری شاخص‌های کیفی</div>
+      </div>
+
+      <section class="grid-3" style="padding: 12px 14px 0;">
+        <div class="kpi card" style="box-shadow:none;">
+          <div class="kpi-title">تماس‌های ورودی CS</div>
+          <div class="kpi-value">⬇️ 40.5٪</div>
+          <div class="delta">
+            <span class="badge">آذر: 36,575</span>
+            <span class="badge">دی: 21,773</span>
+          </div>
+          <div class="kpi-sub">کاهش حجم تماس‌ها (هم‌راستا با افت نسبی سفارش‌ها / اختلالات)</div>
+        </div>
+
+        <div class="kpi card" style="box-shadow:none;">
+          <div class="kpi-title">تیکت‌ها</div>
+          <div class="kpi-value">⬆️ 27.9٪</div>
+          <div class="delta">
+            <span class="badge">آذر: 7,067</span>
+            <span class="badge">دی: 9,038</span>
+          </div>
+          <div class="kpi-sub">جابجایی بخشی از ارتباط مشتریان به کانال تیکت</div>
+        </div>
+
+        <div class="kpi card" style="box-shadow:none;">
+          <div class="kpi-title">کیفیت پاسخ‌گویی (CS)</div>
+          <div class="kpi-value">⬆️ بهبود</div>
+          <div class="delta">
+            <span class="badge">Answer Rate: 92٪ → 95.49٪</span>
+            <span class="badge">SLA: 75.6٪ → 87.91٪</span>
+          </div>
+          <div class="kpi-sub">بهبود SLA و نرخ پاسخ‌گویی در کنار کنترل زمان انتظار</div>
+        </div>
+      </section>
+
+      <div class="chart-wrap">
+        <canvas id="azarVsDey"></canvas>
+      </div>
+
+      <div class="note">
+        <b>برداشت مدیریتی:</b> در دی‌ماه، با کاهش ورودی تماس‌ها و افزایش تیکت‌ها، الگوی ارتباط مشتریان تغییر کرده است.
+        هم‌زمان، شاخص‌های کیفی تماس (Answer Rate و SLA≤20s) بهبود یافته و اقدام <b>Customer Care لایو</b> به‌عنوان یک اهرم کنترل نارضایتی، اثرگذار ارزیابی می‌شود.
+      </div>
+    </section>
+
+    <!-- CS Inbound Table -->
+    <section class="card section">
+      <div class="section-head">
+        <h2>عملکرد تماس‌های ورودی — خدمات مشتریان</h2>
+        <div class="sub">تفکیک شیفتی — ورودی مرکز تماس</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>شیفت</th>
+              <th>Offered</th>
+              <th>Answered</th>
+              <th>Abandoned</th>
+              <th>Missed</th>
+              <th>Lost</th>
+              <th>Answer Rate</th>
+              <th>Abandon Rate</th>
+              <th>ASA (ثانیه)</th>
+              <th>AHT (ثانیه)</th>
+              <th>SLA ≤ 20s</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="muted">08:00–16:00</td>
+              <td>8,229</td>
+              <td>7,916</td>
+              <td>187</td>
+              <td>126</td>
+              <td><b>313</b></td>
+              <td>96.20%</td>
+              <td>2.27%</td>
+              <td>11.4</td>
+              <td>65.6</td>
+              <td>90.84%</td>
+            </tr>
+            <tr>
+              <td class="muted">16:00–24:00</td>
+              <td>13,543</td>
+              <td>12,874</td>
+              <td>459</td>
+              <td>210</td>
+              <td><b>669</b></td>
+              <td>95.06%</td>
+              <td>3.39%</td>
+              <td>14.3</td>
+              <td>62.9</td>
+              <td>86.11%</td>
+            </tr>
+            <tr>
+              <td class="muted">جمع کل</td>
+              <td>21,773</td>
+              <td>20,790</td>
+              <td>647</td>
+              <td>336</td>
+              <td><b>983</b></td>
+              <td>95.49%</td>
+              <td>2.97%</td>
+              <td>13.2</td>
+              <td>63.9</td>
+              <td>87.91%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <b>تعریف‌ها:</b> Lost = Abandoned + Missed ، SLA بر اساس درصد تماس‌های Answered با Wait Time ≤ 20 ثانیه.
+      </div>
+    </section>
+
+    <!-- Vendors (Total only) -->
+    <section class="card section">
+      <div class="section-head">
+        <h2>عملکرد تماس‌های ورودی — مجموعه‌ها</h2>
+        <div class="sub">جمع کل ماه — ورودی مرکز تماس</div>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width: 720px;">
+          <thead>
+            <tr>
+              <th>Offered</th>
+              <th>Answered</th>
+              <th>Abandoned</th>
+              <th>Missed</th>
+              <th>Lost</th>
+              <th>Answer Rate</th>
+              <th>Abandon Rate</th>
+              <th>ASA (ثانیه)</th>
+              <th>AHT (ثانیه)</th>
+              <th>SLA ≤ 20s</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>3,989</td>
+              <td>3,774</td>
+              <td>15</td>
+              <td>200</td>
+              <td><b>215</b></td>
+              <td>94.61%</td>
+              <td>0.38%</td>
+              <td>13.4</td>
+              <td>108.3</td>
+              <td>83.44%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <b>تعریف‌ها:</b> Lost = Abandoned + Missed ، SLA بر اساس درصد تماس‌های Answered با Wait Time ≤ 20 ثانیه.
+      </div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section class="card section">
+      <div class="section-head">
+        <h2>گزارش تیکت‌ها — دی ۱۴۰۴</h2>
+        <div class="sub">جمع‌بندی مدیریتی (Exclusive برای SLA)</div>
+      </div>
+
+      <div class="grid-2" style="padding: 0 14px 0;">
+        <div class="pill">
+          <div class="pill-title">Inside SLA (زیر ۸ دقیقه)</div>
+          <div class="pill-value">7,878 <span class="muted">(87.2٪)</span></div>
+        </div>
+        <div class="pill">
+          <div class="pill-title">Outside SLA (بیش از ۸ دقیقه)</div>
+          <div class="pill-value">411 <span class="muted">(4.5٪)</span></div>
+        </div>
+      </div>
+
+      <div class="grid-3 mt" style="padding: 0 14px 14px;">
+        <div class="pill soft">
+          <div class="pill-title">پاسخ زیر ۲ دقیقه</div>
+          <div class="pill-value">4,744 <span class="muted">(52.5٪)</span></div>
+        </div>
+        <div class="pill soft">
+          <div class="pill-title">بعد از ۱۲ شب</div>
+          <div class="pill-value">346 <span class="muted">(3.8٪)</span></div>
+        </div>
+        <div class="pill soft">
+          <div class="pill-title">رفت‌وبرگشت</div>
+          <div class="pill-value">403 <span class="muted">(4.5٪)</span></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>نکته:</b> «بعد از ۱۲ شب» و «رفت‌وبرگشت» برچسب تحلیلی هستند و می‌توانند داخل/خارج SLA باشند (با SLA جمع نمی‌شوند).
+        <br>
+        <b>تفکیک بازه‌های زمانی (داخل SLA):</b>
+        کمتر از ۲ دقیقه: 4,744 • ۲ تا ۴ دقیقه: 2,116 • ۴ تا ۶ دقیقه: 686 • ۶ تا ۸ دقیقه: 332
+      </div>
+    </section>
+
+    <!-- Customer Care (Replaces Outbound Project Calls) -->
+    <section class="card section">
+      <div class="section-head">
+        <h2>رضایت مشتری (Customer Care) — دی ۱۴۰۴</h2>
+        <div class="sub">جایگزین «پروژه تماس» — مستقل از تماس‌های ورودی</div>
+      </div>
+
+      <div class="grid-3" style="padding: 0 14px 0;">
+        <div class="pill">
+          <div class="pill-title">کل تماس‌های Customer Care</div>
+          <div class="pill-value">13,406</div>
+        </div>
+        <div class="pill soft">
+          <div class="pill-title">نوع تماس</div>
+          <div class="pill-text">دلجویی بابت تأخیر سفارش</div>
+        </div>
+        <div class="pill soft">
+          <div class="pill-title">نکته کلیدی</div>
+          <div class="pill-text">اجرای لایو برای اولین‌بار (در ماه‌های قبل با حداقل ۱ روز تأخیر)</div>
+        </div>
+      </div>
+
+      <div class="note" style="padding-top: 10px;">
+        در دی‌ماه ۱۴۰۴، برای نخستین بار فرآیند تماس با مشتریان دارای تأخیر سفارش به‌صورت <b>لایو و هم‌زمان</b> اجرا شد
+        و <b>13,406 تماس خروجی</b> با هدف دلجویی و مدیریت فعال تجربه مشتری انجام شده است؛ اقدامی که به کاهش نارضایتی و کنترل فشار ورودی کمک کرده است.
+      </div>
+    </section>
+
+    <!-- Management Summary -->
+    <section class="card section">
+      <div class="section-head">
+        <h2>جمع‌بندی مدیریتی — دی ۱۴۰۴</h2>
+        <div class="sub">کوتاه و مدیریتی</div>
+      </div>
+
+      <div class="note" style="padding-top:12px">
+        <p>
+          در دی‌ماه ۱۴۰۴، با توجه به تغییرات محیطی و کاهش نسبی حجم سفارش‌ها/اختلالات، حجم تماس‌های ورودی خدمات مشتریان
+          نسبت به آذرماه حدود <b>۴۰٪ کاهش</b> داشته است. در مقابل، حجم تیکت‌ها <b>افزایش</b> یافته که می‌تواند نشان‌دهنده
+          انتقال بخشی از ارتباط مشتریان به کانال غیرهم‌زمان باشد.
+        </p>
+        <p>
+          با وجود این تغییر الگوی ورودی، شاخص‌های کیفی تماس بهبود یافته‌اند (Answer Rate: <b>95.49٪</b> و SLA≤20s: <b>87.91٪</b>).
+          همچنین برای نخستین بار بخش <b>Customer Care لایو</b> راه‌اندازی شد و <b>13,406 تماس</b> دلجویی بابت تأخیر سفارش انجام شد.
+        </p>
+      </div>
+
+      <div class="grid-3" style="padding:0 14px 14px">
+        <div class="pill">
+          <div class="pill-title">تماس‌های ورودی CS</div>
+          <div class="pill-text">
+            21,773 تماس<br>
+            Answer Rate: 95.49٪<br>
+            SLA≤20s: 87.91٪
+          </div>
+        </div>
+
+        <div class="pill soft">
+          <div class="pill-title">تیکت‌ها</div>
+          <div class="pill-text">
+            9,038 تیکت<br>
+            87.2٪ داخل SLA (≤ 8 دقیقه)<br>
+            52.5٪ پاسخ زیر 2 دقیقه
+          </div>
+        </div>
+
+        <div class="pill">
+          <div class="pill-title">Customer Care (Live)</div>
+          <div class="pill-text">
+            13,406 تماس لایو<br>
+            دلجویی بابت تأخیر سفارش<br>
+            اقدام پرو‌اکتیو
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      گزارش تحلیلی مرکز تماس زودکس — نسخه HTML قابل تبدیل به PDF
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    // Baseline: Azar 1404 (from your reference report)
+    const azar_calls_cs = 36575;
+    const dey_calls_cs  = 21773;
+
+    const azar_tickets  = 7067;
+    const dey_tickets   = 9038;
+
+    const azar_answer_rate = 92.0;
+    const dey_answer_rate  = 95.49;
+
+    const azar_sla = 75.6;
+    const dey_sla  = 87.91;
+
+    const ctx = document.getElementById('azarVsDey');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['تماس‌های ورودی CS', 'تیکت‌ها', 'Answer Rate (%)', 'SLA≤20s (%)'],
+        datasets: [
+          { label: 'آذر ۱۴۰۴', data: [azar_calls_cs, azar_tickets, azar_answer_rate, azar_sla], borderWidth: 2 },
+          { label: 'دی ۱۴۰۴', data: [dey_calls_cs, dey_tickets, dey_answer_rate, dey_sla], borderWidth: 2 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const v = ctx.raw;
+                // show % formatting for the last two metrics
+                if (ctx.dataIndex >= 2) return `${ctx.dataset.label}: ${v}%`;
+                return `${ctx.dataset.label}: ${Number(v).toLocaleString('fa-IR')}`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(255,255,255,.08)' }
+          },
+          x: {
+            grid: { color: 'rgba(255,255,255,.06)' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
